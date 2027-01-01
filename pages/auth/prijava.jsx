@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
-import { useGetAllMamaAktivnostiQuery } from '../../redux/api/mamaApi';
+import { useDispatch } from 'react-redux';
+import { emptySplitApi } from '../../redux/api/emptySplitApi';
 import { toast } from 'react-toastify';
 
 const Prijava = () => {
@@ -14,7 +15,7 @@ const Prijava = () => {
     const router = useRouter();
     const { data: session, status } = useSession();
 
-    const { refetch } = useGetAllMamaAktivnostiQuery();
+    const dispatch = useDispatch();
 
     if (session) {
         router.push('/');
@@ -38,7 +39,7 @@ const Prijava = () => {
             });
             if (!res.error) {
                 toast.success('Uspješna prijava');
-                refetch();
+                dispatch(emptySplitApi.util.resetApiState());
             } else {
                 toast.error(res.error);
                 setLoading(false);

@@ -14,11 +14,8 @@ import { useState } from 'react'
 import { isEditing } from '../../redux/editingItemSlice'
 import Loading from '../../components/layout/Loading'
 import Layout from '../../components/layout/Layout'
-import { getSession } from 'next-auth/react'
-import dbConnect from '../../lib/mongodb'
-import User from '../../models/korisnici/User'
 
-const Iptv = ({ user }) => {
+const Iptv = () => {
   const [editedItem, setEditedItem] = useState({})
 
   const dispatch = useDispatch()
@@ -103,24 +100,10 @@ const Iptv = ({ user }) => {
         <Forma
           editedItem={editedItem}
           setEditedItem={setEditedItem}
-          user={user}
         />
       </Modal>
     </Layout>
   )
-}
-
-export async function getServerSideProps(ctx) {
-  const session = await getSession(ctx)
-  const email = session?.user?.email
-
-  await dbConnect()
-  const userData = await User.findOne({ email: email })
-  const user = JSON.parse(JSON.stringify(userData))
-
-  return {
-    props: { user },
-  }
 }
 
 export default Iptv

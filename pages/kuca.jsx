@@ -7,13 +7,10 @@ import { useGetAllKucaAktivnostiQuery } from '../redux/api/kucaApi'
 import DodajButton from '../components/layout/DodajButton'
 import Modal from '../components/layout/Modal'
 import Layout from '../components/layout/Layout'
-import dbConnect from '../lib/mongodb'
-import { getSession } from 'next-auth/react'
-import User from '../models/korisnici/User'
 import { useSelector } from 'react-redux'
 const { motion } = require('framer-motion')
 
-const Kuca = ({ user }) => {
+const Kuca = () => {
   const [kucaState, setKucaState] = useState(null)
   const [filterActive, setfilterActive] = useState(false)
   const [editedItem, setEditedItem] = useState({})
@@ -134,26 +131,12 @@ const Kuca = ({ user }) => {
               editedItem={editedItem}
               setEditedItem={setEditedItem}
               referenca='kuca'
-              user={user}
             />
           </motion.div>
         </Modal>
       </div>
     </Layout>
   )
-}
-
-export async function getServerSideProps(ctx) {
-  const session = await getSession(ctx)
-  const email = session?.user?.email
-
-  await dbConnect()
-  const userData = await User.findOne({ email: email })
-  const user = JSON.parse(JSON.stringify(userData))
-
-  return {
-    props: { user },
-  }
 }
 
 export default Kuca

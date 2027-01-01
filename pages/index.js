@@ -2,12 +2,12 @@ import Head from 'next/head'
 import PocetnaItem from '../components/pocetna/PocetnaItem'
 import { pocetnaData } from '../data/pocetna'
 import Layout from '../components/layout/Layout'
-import { getSession } from 'next-auth/react'
-import dbConnect from '../lib/mongodb'
-import User from '../models/korisnici/User'
+import { useSession } from 'next-auth/react'
 
-export default function Home({ user }) {
-  const ime = user?.ime.charAt(0).toUpperCase() + user?.ime.slice(1)
+export default function Home() {
+  const { data: session } = useSession()
+  const naziv = session?.user?.name || ''
+  const ime = naziv.charAt(0).toUpperCase() + naziv.slice(1)
   return (
     <Layout>
       <div>
@@ -15,7 +15,7 @@ export default function Home({ user }) {
           <title>Planer Asko 2022</title>
         </Head>
         <h2 className='text-xl font-bold text-center p-4'>
-          Dobrodošli u Planer, {ime}.
+          Dobrodošli u Planer{ime && `, ${ime}`}.
         </h2>
         <main>
           {pocetnaData.map((data) => (
@@ -25,20 +25,6 @@ export default function Home({ user }) {
       </div>
     </Layout>
   )
-}
-
-export async function getServerSideProps(ctx) {
-  const session = await getSession(ctx)
-  const email = session?.user?.email
-
-  await dbConnect()
-
-  const userData = await User.findOne({ email })
-  const user = JSON.parse(JSON.stringify(userData))
-
-  return {
-    props: { user },
-  }
 }
 
 Home.auth = true

@@ -7,11 +7,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { signOut } from 'next-auth/react'
 import SearchComponent from './SearchComponent'
+import { useDispatch } from 'react-redux'
+import { emptySplitApi } from '../../redux/api/emptySplitApi'
 
 const Navbar = () => {
   const router = useRouter()
+  const dispatch = useDispatch()
   const handleLogout = async () => {
     await signOut({ redirect: false })
+    // obriši keširane podatke prethodnog korisnika
+    dispatch(emptySplitApi.util.resetApiState())
     router.push('/auth/prijava')
   }
 

@@ -30,11 +30,10 @@ import {
 import { isEditing } from '../../../redux/editingItemSlice'
 import { showModal } from '../../../redux/modalSlice'
 
-const Forma = ({ editedItem, setEditedItem, user }) => {
+const Forma = ({ editedItem, setEditedItem }) => {
   const [formData, setFormData] = useState({
     iznos: '',
     mjesec: '',
-    user,
   })
   const [greska, setGreska] = useState(false)
 

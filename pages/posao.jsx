@@ -7,13 +7,10 @@ import { useGetAllPosaoQuery } from '../redux/api/posaoApi'
 import DodajButton from '../components/layout/DodajButton'
 import Modal from '../components/layout/Modal'
 import Layout from '../components/layout/Layout'
-import { getSession } from 'next-auth/react'
-import dbConnect from '../lib/mongodb'
-import User from '../models/korisnici/User'
 import { useSelector } from 'react-redux'
 const { motion } = require('framer-motion')
 
-const Posao = ({ user }) => {
+const Posao = () => {
   const [posaoState, setPosaoState] = useState(null)
   const [filterActive, setfilterActive] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
@@ -133,7 +130,6 @@ const Posao = ({ user }) => {
               setIsEditing={setIsEditing}
               editedItem={editedItem}
               setEditedItem={setEditedItem}
-              user={user}
               referenca='posao'
             />
           </motion.div>
@@ -141,19 +137,6 @@ const Posao = ({ user }) => {
       </div>
     </Layout>
   )
-}
-
-export async function getServerSideProps(ctx) {
-  const session = await getSession(ctx)
-  const email = session?.user?.email
-
-  await dbConnect()
-  const userData = await User.findOne({ email: email })
-  const user = JSON.parse(JSON.stringify(userData))
-
-  return {
-    props: { user },
-  }
 }
 
 export default Posao
