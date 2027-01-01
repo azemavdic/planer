@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// Nativni <dialog>: Escape, zadržavanje fokusa i klik van prozora.
-const Modal = ({ naslov, onClose, children }) => {
+// Native <dialog>: Escape, focus trapping and click outside to close.
+const Modal = ({ title, onClose, children }) => {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -14,7 +14,7 @@ const Modal = ({ naslov, onClose, children }) => {
     <dialog
       ref={ref}
       className='modal modal-bottom sm:modal-middle'
-      aria-label={naslov}
+      aria-label={title}
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -22,7 +22,7 @@ const Modal = ({ naslov, onClose, children }) => {
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className='modal-box'>
-        <h2 className='mb-4 text-lg font-bold'>{naslov}</h2>
+        <h2 className='mb-4 text-lg font-bold'>{title}</h2>
         {children}
       </div>
     </dialog>

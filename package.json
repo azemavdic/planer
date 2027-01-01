@@ -2,17 +2,24 @@
   "name": "planer",
   "private": true,
   "scripts": {
+    "migrate": "node scripts/prisma.mjs migrate deploy",
+    "migrate:new": "node scripts/prisma.mjs migrate dev",
+    "studio": "node scripts/prisma.mjs studio",
+    "postinstall": "prisma generate",
+    "predev": "npm run migrate",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "prisma generate && next build",
+    "start": "npm run migrate && next start",
     "lint": "eslint ."
   },
   "dependencies": {
+    "@next/env": "^16.5.3",
+    "@prisma/client": "^6.19.3",
     "@reduxjs/toolkit": "^2.17.0",
     "bcryptjs": "^3.0.3",
-    "mysql2": "^3.27.0",
     "next": "^16.5.3",
     "next-auth": "^4.24.15",
+    "prisma": "^6.19.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -31,6 +38,8 @@
     "node": ">=20.9"
   },
   "overrides": {
-    "postcss": "^8.5.35"
+    "postcss": "^8.5.35",
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1"
   }
 }

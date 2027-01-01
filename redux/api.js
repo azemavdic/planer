@@ -1,38 +1,37 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-// put: 'kuca', 'mama', 'posao' ili 'racun/<tip>'
+// path: 'home', 'mom', 'work' or 'bills/<type>'
 export const api = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: '/api/' }),
-  tagTypes: ['Lista'],
+  tagTypes: ['List'],
   endpoints: (build) => ({
-    lista: build.query({
-      query: (put) => put,
-      transformResponse: (odgovor, meta, put) =>
-        odgovor.user[put.split('/').pop()],
-      providesTags: (rezultat, greska, put) => [{ type: 'Lista', id: put }],
+    list: build.query({
+      query: (path) => path,
+      transformResponse: (response) => response.items,
+      providesTags: (result, error, path) => [{ type: 'List', id: path }],
     }),
-    dodaj: build.mutation({
-      query: ({ put, podaci }) => ({ url: put, method: 'POST', body: podaci }),
-      invalidatesTags: (r, e, { put }) => [{ type: 'Lista', id: put }],
+    create: build.mutation({
+      query: ({ path, data }) => ({ url: path, method: 'POST', body: data }),
+      invalidatesTags: (r, e, { path }) => [{ type: 'List', id: path }],
     }),
-    izmijeni: build.mutation({
-      query: ({ put, id, podaci }) => ({
-        url: `${put}/${id}`,
+    update: build.mutation({
+      query: ({ path, id, data }) => ({
+        url: `${path}/${id}`,
         method: 'PUT',
-        body: podaci,
+        body: data,
       }),
-      invalidatesTags: (r, e, { put }) => [{ type: 'Lista', id: put }],
+      invalidatesTags: (r, e, { path }) => [{ type: 'List', id: path }],
     }),
-    obrisi: build.mutation({
-      query: ({ put, id }) => ({ url: `${put}/${id}`, method: 'DELETE' }),
-      invalidatesTags: (r, e, { put }) => [{ type: 'Lista', id: put }],
+    remove: build.mutation({
+      query: ({ path, id }) => ({ url: `${path}/${id}`, method: 'DELETE' }),
+      invalidatesTags: (r, e, { path }) => [{ type: 'List', id: path }],
     }),
   }),
 })
 
 export const {
-  useListaQuery,
-  useDodajMutation,
-  useIzmijeniMutation,
-  useObrisiMutation,
+  useListQuery,
+  useCreateMutation,
+  useUpdateMutation,
+  useRemoveMutation,
 } = api

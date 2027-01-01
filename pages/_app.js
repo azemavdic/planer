@@ -4,7 +4,7 @@ import { SessionProvider, useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import { ToastContainer } from 'react-toastify'
 import { store } from '../redux/store'
-import { Ucitavanje } from '../components/Stanje'
+import { Loading } from '../components/Status'
 import 'react-toastify/dist/ReactToastify.css'
 import '../styles/globals.css'
 
@@ -13,21 +13,21 @@ function Auth({ children }) {
   const { data: session } = useSession({
     required: true,
     onUnauthenticated() {
-      router.push('/auth/prijava')
+      router.push('/auth/login')
     },
   })
-  return session?.user ? children : <Ucitavanje />
+  return session?.user ? children : <Loading />
 }
 
 function MyApp({ Component, pageProps: { session, ...pageProps } }) {
-  const stranica = <Component {...pageProps} />
+  const page = <Component {...pageProps} />
   return (
     <Provider store={store}>
       <SessionProvider session={session}>
         <Head>
           <meta name='viewport' content='width=device-width, initial-scale=1' />
         </Head>
-        {Component.auth ? <Auth>{stranica}</Auth> : stranica}
+        {Component.auth ? <Auth>{page}</Auth> : page}
         <ToastContainer position='top-center' autoClose={3000} />
       </SessionProvider>
     </Provider>

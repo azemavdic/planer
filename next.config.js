@@ -1,4 +1,4 @@
-const zaglavlja = [
+const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -8,6 +8,6 @@ const zaglavlja = [
 module.exports = {
   reactStrictMode: true,
   async headers() {
-    return [{ source: '/(.*)', headers: zaglavlja }]
+    return [{ source: '/(.*)', headers: securityHeaders }]
   },
 }

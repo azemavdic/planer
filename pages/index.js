@@ -1,59 +1,58 @@
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import Layout from '../components/Layout'
-import { AKTIVNOSTI, RACUNI } from '../data/kategorije'
-import { useListaQuery } from '../redux/api'
-import { MJESECI, km } from '../lib/racuni'
+import { ACTIVITIES, BILLS } from '../data/categories'
+import { useListQuery } from '../redux/api'
+import { formatMoney, monthName, sumAmounts } from '../lib/bills'
 
-const Zadaci = ({ tip, naziv, Ikona }) => {
-  const { data, isError } = useListaQuery(tip)
-  const otvorene = data?.filter((a) => !a.zavrsen) ?? []
+const OpenTasks = ({ type, label, Icon }) => {
+  const { data, isError } = useListQuery(type)
+  const open = data?.filter((a) => !a.done) ?? []
 
   return (
-    <Link href={`/${tip}`} className='block min-w-0 p-4 transition shadow-sm rounded-box bg-base-100 hover:shadow-md'>
+    <Link href={`/${type}`} className='block min-w-0 p-4 transition shadow-sm rounded-box bg-base-100 hover:shadow-md'>
       <h3 className='flex items-center gap-2 font-semibold'>
-        <Ikona className='text-primary' aria-hidden />
-        {naziv}
-        {data && <span className='ml-auto badge'>{otvorene.length}</span>}
+        <Icon className='text-primary' aria-hidden />
+        {label}
+        {data && <span className='ml-auto badge'>{open.length}</span>}
       </h3>
       {isError ? (
         <p className='mt-2 text-sm text-error'>Greška pri učitavanju</p>
       ) : !data ? (
         <p className='mt-2 text-sm'>Učitavanje…</p>
-      ) : otvorene.length === 0 ? (
+      ) : open.length === 0 ? (
         <p className='mt-2 text-sm text-base-content/70'>Sve je završeno.</p>
       ) : (
         <ul className='mt-2 space-y-1 text-sm'>
-          {otvorene.slice(0, 3).map((a) => (
-            <li key={a._id} className='truncate'>• {a.naziv}</li>
+          {open.slice(0, 3).map((a) => (
+            <li key={a.id} className='truncate'>• {a.title}</li>
           ))}
-          {otvorene.length > 3 && <li className='text-base-content/70'>i još {otvorene.length - 3}</li>}
+          {open.length > 3 && <li className='text-base-content/70'>i još {open.length - 3}</li>}
         </ul>
       )}
     </Link>
   )
 }
 
-const Mjesecni = ({ tip, naziv, Ikona }) => {
-  const { data } = useListaQuery(`racun/${tip}`)
-  const danas = new Date()
-  const racuni =
+const CurrentBill = ({ type, label, Icon }) => {
+  const { data } = useListQuery(`bills/${type}`)
+  const today = new Date()
+  const bills =
     data?.filter(
-      (r) => r.mjesec === MJESECI[danas.getMonth()] && r.godina === danas.getFullYear()
+      (b) => b.month === today.getMonth() + 1 && b.year === today.getFullYear()
     ) ?? []
-  const iznos = racuni.reduce((s, r) => s + r.iznos, 0)
-  const placeno = racuni.length > 0 && racuni.every((r) => r.placeno)
+  const paid = bills.length > 0 && bills.every((b) => b.paid)
 
   return (
     <li>
-      <Link href={`/racuni/${tip}`} className='flex items-center gap-3 px-4 py-3 hover:bg-base-200'>
-        <Ikona className='text-primary' aria-hidden />
-        <span className='flex-1'>{naziv}</span>
-        {racuni.length > 0 ? (
+      <Link href={`/bills/${type}`} className='flex items-center gap-3 px-4 py-3 hover:bg-base-200'>
+        <Icon className='text-primary' aria-hidden />
+        <span className='flex-1'>{label}</span>
+        {bills.length > 0 ? (
           <>
-            <span className='tabular-nums'>{km(iznos)}</span>
-            <span className={`badge ${placeno ? 'badge-success' : 'badge-warning'}`}>
-              {placeno ? 'plaćeno' : 'neplaćeno'}
+            <span className='tabular-nums'>{formatMoney(sumAmounts(bills))}</span>
+            <span className={`badge ${paid ? 'badge-success' : 'badge-warning'}`}>
+              {paid ? 'plaćeno' : 'neplaćeno'}
             </span>
           </>
         ) : (
@@ -64,32 +63,32 @@ const Mjesecni = ({ tip, naziv, Ikona }) => {
   )
 }
 
-const Pocetna = () => {
+const HomePage = () => {
   const { data: session } = useSession()
-  const naziv = session?.user?.name ?? ''
-  const ime = naziv.charAt(0).toUpperCase() + naziv.slice(1)
-  const danas = new Date()
+  const name = session?.user?.name ?? ''
+  const displayName = name.charAt(0).toUpperCase() + name.slice(1)
+  const today = new Date()
 
   return (
-    <Layout naslov='Početna'>
-      <p className='mb-4 text-lg'>Dobrodošli{ime && `, ${ime}`}.</p>
+    <Layout title='Početna'>
+      <p className='mb-4 text-lg'>Dobrodošli{displayName && `, ${displayName}`}.</p>
       <h2 className='mb-2 font-bold'>Nezavršene aktivnosti</h2>
       <div className='grid gap-3 md:grid-cols-3'>
-        {AKTIVNOSTI.map((a) => (
-          <Zadaci key={a.tip} {...a} />
+        {ACTIVITIES.map((a) => (
+          <OpenTasks key={a.type} {...a} />
         ))}
       </div>
       <h2 className='mt-6 mb-2 font-bold'>
-        Računi za {MJESECI[danas.getMonth()].toLowerCase()} {danas.getFullYear()}.
+        Računi za {monthName(today.getMonth() + 1).toLowerCase()} {today.getFullYear()}.
       </h2>
       <ul className='overflow-hidden divide-y shadow-sm divide-base-200 rounded-box bg-base-100'>
-        {RACUNI.map((r) => (
-          <Mjesecni key={r.tip} {...r} />
+        {BILLS.map((bill) => (
+          <CurrentBill key={bill.type} {...bill} />
         ))}
       </ul>
     </Layout>
   )
 }
 
-Pocetna.auth = true
-export default Pocetna
+HomePage.auth = true
+export default HomePage

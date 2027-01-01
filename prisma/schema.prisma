@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int        @id @default(autoincrement()) @db.UnsignedInt
+  name         String     @db.VarChar(100)
+  email        String     @unique @db.VarChar(191)
+  passwordHash String     @map("password_hash") @db.VarChar(100)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  activities   Activity[]
+  bills        Bill[]
+
+  @@map("users")
+}
+
+model Activity {
+  id          Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId      Int      @map("user_id") @db.UnsignedInt
+  type        String   @db.VarChar(20)
+  title       String   @db.VarChar(200)
+  description String   @db.Text
+  done        Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type, createdAt])
+  @@map("activities")
+}
+
+model Bill {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId    Int      @map("user_id") @db.UnsignedInt
+  type      String   @db.VarChar(20)
+  amount    Decimal  @db.Decimal(10, 2)
+  month     Int      @db.UnsignedTinyInt
+  year      Int      @db.UnsignedSmallInt
+  paid      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("bills")
+}
