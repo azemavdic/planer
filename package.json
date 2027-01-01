@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "migracija": "node --env-file-if-exists=.env.local scripts/migracija.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.17.0",
