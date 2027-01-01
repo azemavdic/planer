@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { useCreateMutation, useUpdateMutation } from '../redux/api'
-import { MONTHS, parseAmount } from '../lib/bills'
+import { MONTHS, parseAmount, previousPeriod } from '../lib/bills'
 import Modal from './Modal'
 
 const BillForm = ({ path, item, onClose }) => {
-  const today = new Date()
+  const period = previousPeriod()
   const [form, setForm] = useState({
     amount: item ? String(item.amount).replace('.', ',') : '',
-    month: item?.month ?? today.getMonth() + 1,
-    year: item?.year ?? today.getFullYear(),
+    month: item?.month ?? period.month,
+    year: item?.year ?? period.year,
     paid: item?.paid ?? false,
   })
   const [create, { isLoading: creating }] = useCreateMutation()

@@ -3,7 +3,7 @@ import { useSession } from 'next-auth/react'
 import Layout from '../components/Layout'
 import { ACTIVITIES, BILLS } from '../data/categories'
 import { useListQuery } from '../redux/api'
-import { formatMoney, monthName, sumAmounts } from '../lib/bills'
+import { formatMoney, monthName, sumAmounts, previousPeriod } from '../lib/bills'
 
 const OpenTasks = ({ type, label, Icon }) => {
   const { data, isError } = useListQuery(type)
@@ -36,11 +36,8 @@ const OpenTasks = ({ type, label, Icon }) => {
 
 const CurrentBill = ({ type, label, Icon }) => {
   const { data } = useListQuery(`bills/${type}`)
-  const today = new Date()
-  const bills =
-    data?.filter(
-      (b) => b.month === today.getMonth() + 1 && b.year === today.getFullYear()
-    ) ?? []
+  const { month, year } = previousPeriod()
+  const bills = data?.filter((b) => b.month === month && b.year === year) ?? []
   const paid = bills.length > 0 && bills.every((b) => b.paid)
 
   return (
@@ -67,7 +64,7 @@ const HomePage = () => {
   const { data: session } = useSession()
   const name = session?.user?.name ?? ''
   const displayName = name.charAt(0).toUpperCase() + name.slice(1)
-  const today = new Date()
+  const { month, year } = previousPeriod()
 
   return (
     <Layout title='Početna'>
@@ -79,7 +76,7 @@ const HomePage = () => {
         ))}
       </div>
       <h2 className='mt-6 mb-2 font-bold'>
-        Računi za {monthName(today.getMonth() + 1).toLowerCase()} {today.getFullYear()}.
+        Računi za {monthName(month).toLowerCase()} {year}.
       </h2>
       <ul className='overflow-hidden divide-y shadow-sm divide-base-200 rounded-box bg-base-100'>
         {BILLS.map((bill) => (
