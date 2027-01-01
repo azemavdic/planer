@@ -1,8 +1,7 @@
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { provjeriSifru } from '../../../lib/auth'
-import dbConnect from '../../../lib/mongodb'
-import User from '../../../models/korisnici/User'
+import { nadjiKorisnika } from '../../../lib/korisnici'
 
 const POGRESNA_PRIJAVA = 'Pogrešan email ili šifra.'
 
@@ -15,17 +14,15 @@ export default NextAuth({
           throw new Error(POGRESNA_PRIJAVA)
         }
 
-        await dbConnect()
-        // poređenje bez razlike velika/mala slova (stari nalozi)
-        const user = await User.findOne({ email: email.trim() }).collation({
-          locale: 'en',
-          strength: 2,
+        const user = await nadjiKorisnika(email.trim()).catch((error) => {
+          console.error(error)
+          throw new Error('Baza nije dostupna.')
         })
 
         if (!user || !(await provjeriSifru(sifra, user.sifra))) {
           throw new Error(POGRESNA_PRIJAVA)
         }
-        return { id: String(user._id), email: user.email, name: user.ime }
+        return { id: String(user.id), email: user.email, name: user.ime }
       },
     }),
   ],

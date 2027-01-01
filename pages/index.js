@@ -3,7 +3,7 @@ import { useSession } from 'next-auth/react'
 import Layout from '../components/Layout'
 import { AKTIVNOSTI, RACUNI } from '../data/kategorije'
 import { useListaQuery } from '../redux/api'
-import { MJESECI, km, godinaRacuna } from '../lib/racuni'
+import { MJESECI, km } from '../lib/racuni'
 
 const Zadaci = ({ tip, naziv, Ikona }) => {
   const { data, isError } = useListaQuery(tip)
@@ -39,7 +39,7 @@ const Mjesecni = ({ tip, naziv, Ikona }) => {
   const danas = new Date()
   const racuni =
     data?.filter(
-      (r) => r.mjesec === MJESECI[danas.getMonth()] && godinaRacuna(r) === danas.getFullYear()
+      (r) => r.mjesec === MJESECI[danas.getMonth()] && r.godina === danas.getFullYear()
     ) ?? []
   const iznos = racuni.reduce((s, r) => s + r.iznos, 0)
   const placeno = racuni.length > 0 && racuni.every((r) => r.placeno)

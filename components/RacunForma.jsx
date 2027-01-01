@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { useDodajMutation, useIzmijeniMutation } from '../redux/api'
-import { MJESECI, godinaRacuna } from '../lib/racuni'
+import { MJESECI } from '../lib/racuni'
 import Modal from './Modal'
 
 const RacunForma = ({ put, zapis, onClose }) => {
@@ -9,7 +9,7 @@ const RacunForma = ({ put, zapis, onClose }) => {
   const [podaci, setPodaci] = useState({
     iznos: zapis?.iznos ?? '',
     mjesec: zapis?.mjesec ?? MJESECI[danas.getMonth()],
-    godina: zapis ? godinaRacuna(zapis) : danas.getFullYear(),
+    godina: zapis ? zapis.godina : danas.getFullYear(),
     placeno: zapis?.placeno ?? false,
   })
   const [dodaj, { isLoading: dodaje }] = useDodajMutation()

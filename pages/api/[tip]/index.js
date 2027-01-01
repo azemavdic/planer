@@ -1,5 +1,5 @@
 import { listaHandler } from '../../../lib/crud'
-import Aktivnost from '../../../models/Aktivnost'
+import { aktivnosti } from '../../../lib/resursi'
 import { AKTIVNOSTI } from '../../../data/kategorije'
 
-export default listaHandler(Aktivnost, AKTIVNOSTI, ['naziv', 'opis', 'zavrsen'])
+export default listaHandler(aktivnosti, AKTIVNOSTI)

@@ -1,5 +1,5 @@
 import { stavkaHandler } from '../../../lib/crud'
-import Aktivnost from '../../../models/Aktivnost'
+import { aktivnosti } from '../../../lib/resursi'
 import { AKTIVNOSTI } from '../../../data/kategorije'
 
-export default stavkaHandler(Aktivnost, AKTIVNOSTI, ['naziv', 'opis', 'zavrsen'])
+export default stavkaHandler(aktivnosti, AKTIVNOSTI)

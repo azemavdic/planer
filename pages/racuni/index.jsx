@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Layout from '../../components/Layout'
 import { RACUNI } from '../../data/kategorije'
 import { useListaQuery } from '../../redux/api'
-import { km, poPeriodu, godinaRacuna } from '../../lib/racuni'
+import { km, poPeriodu } from '../../lib/racuni'
 
 const Kartica = ({ tip, naziv, Ikona }) => {
   const { data, isError } = useListaQuery(`racun/${tip}`)
@@ -21,7 +21,7 @@ const Kartica = ({ tip, naziv, Ikona }) => {
             : !data
               ? 'Učitavanje…'
               : zadnji
-                ? `${zadnji.mjesec} ${godinaRacuna(zadnji)}.`
+                ? `${zadnji.mjesec} ${zadnji.godina}.`
                 : 'Nema unosa'}
         </span>
       </span>

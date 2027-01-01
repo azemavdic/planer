@@ -8,7 +8,7 @@ import Potvrda from '../../components/Potvrda'
 import { Ucitavanje, Greska, Prazno } from '../../components/Stanje'
 import { RACUNI } from '../../data/kategorije'
 import { useListaQuery, useIzmijeniMutation, useObrisiMutation } from '../../redux/api'
-import { km, zbir, poPeriodu, poMjesecima, godinaRacuna } from '../../lib/racuni'
+import { km, zbir, poPeriodu, poMjesecima } from '../../lib/racuni'
 
 const Pregled = ({ tip, naziv }) => {
   const put = `racun/${tip}`
@@ -19,9 +19,9 @@ const Pregled = ({ tip, naziv }) => {
   const [forma, setForma] = useState(null)
   const [brisanje, setBrisanje] = useState(null)
 
-  const godine = [...new Set(data.map(godinaRacuna))].sort((a, b) => b - a)
+  const godine = [...new Set(data.map((r) => r.godina))].sort((a, b) => b - a)
   const godina = godine.includes(odabrana) ? odabrana : godine[0]
-  const racuni = poPeriodu(data.filter((r) => godinaRacuna(r) === godina))
+  const racuni = poPeriodu(data.filter((r) => r.godina === godina))
 
   const oznaci = async (r) => {
     try {

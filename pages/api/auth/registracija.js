@@ -1,6 +1,5 @@
 import { hashSifra } from '../../../lib/auth'
-import dbConnect from '../../../lib/mongodb'
-import User from '../../../models/korisnici/User'
+import { dodajKorisnika } from '../../../lib/korisnici'
 
 const odgovor = (res, status, poruka) => res.status(status).json({ poruka })
 
@@ -18,6 +17,9 @@ export default async function handler(req, res) {
     return odgovor(res, 422, 'Molimo popunite sva polja')
   }
   const noviEmail = email.trim().toLowerCase()
+  if (ime.trim().length > 100 || noviEmail.length > 191) {
+    return odgovor(res, 422, 'Ime ili email je predugačak.')
+  }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(noviEmail)) {
     return odgovor(res, 422, 'Email nije ispravan.')
   }
@@ -27,21 +29,17 @@ export default async function handler(req, res) {
   }
 
   try {
-    await dbConnect()
-    const postoji = await User.findOne({ email: noviEmail }).collation({
-      locale: 'en',
-      strength: 2,
-    })
-    if (postoji) return odgovor(res, 422, 'Korisnik već postoji.')
-
-    const user = await User.create({
+    await dodajKorisnika({
       ime: ime.trim(),
       email: noviEmail,
       sifra: await hashSifra(sifra),
     })
-    return odgovor(res, 201, `Korisnik ${user.ime} uspješno kreiran`)
+    return odgovor(res, 201, `Korisnik ${ime.trim()} uspješno kreiran`)
   } catch (error) {
+    if (error.code === 'ER_DUP_ENTRY') {
+      return odgovor(res, 422, 'Korisnik već postoji.')
+    }
     console.error(error)
-    return odgovor(res, 400, 'Nešto je pošlo u krivu (api).')
+    return odgovor(res, 500, 'Nešto je pošlo u krivu (api).')
   }
 }
