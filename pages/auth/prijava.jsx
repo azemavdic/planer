@@ -107,7 +107,7 @@ const Prijava = () => {
                                 >
                                     Prijava
                                 </button>
-                                <Link href='/auth/registracija'>
+                                <Link legacyBehavior href='/auth/registracija'>
                                     <a className='right-0 inline-block text-sm font-bold text-white align-baseline text-500 hover:text-red-400'>
                                         Registrujte se ?
                                     </a>

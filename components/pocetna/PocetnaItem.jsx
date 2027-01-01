@@ -52,7 +52,7 @@ const PocetnaItem = ({ naziv, path }) => {
           {mamaLoading ? <Loading item='badge' /> : nezavrseni}
         </span>
       </div>
-      <Link href={path} passHref>
+      <Link legacyBehavior href={path} passHref>
         <a className='btn'>{naziv}</a>
       </Link>
     </section>

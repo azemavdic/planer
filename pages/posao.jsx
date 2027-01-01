@@ -8,7 +8,6 @@ import DodajButton from '../components/layout/DodajButton'
 import Modal from '../components/layout/Modal'
 import Layout from '../components/layout/Layout'
 import { useSelector } from 'react-redux'
-const { motion } = require('framer-motion')
 
 const Posao = () => {
   const [posaoState, setPosaoState] = useState(null)
@@ -96,12 +95,7 @@ const Posao = () => {
             ) : (
               <div className='p-4 w-full overflow-y-visible overflow-x-auto bg-white shadow-lg h-[25rem] mt-4 rounded-lg'>
                 {posaoState?.map((posao) => (
-                  <motion.div
-                    key={posao._id}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                  >
+                  <div key={posao._id}>
                     <AktivnostiLista
                       key={posao._id}
                       id={posao._id}
@@ -112,7 +106,7 @@ const Posao = () => {
                       editedItem={editedItem}
                       setEditedItem={setEditedItem}
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}
@@ -120,10 +114,7 @@ const Posao = () => {
         </div>
         <DodajButton />
         <Modal setIsEditing={setIsEditing}>
-          <motion.div
-            initial={{ y: '-100%' }}
-            animate={{ x: 0, y: 0 }}
-            className='flex items-center justify-center'
+          <div className='flex items-center justify-center'
           >
             <AktivnostiForma
               isEditing={isEditing}
@@ -132,7 +123,7 @@ const Posao = () => {
               setEditedItem={setEditedItem}
               referenca='posao'
             />
-          </motion.div>
+          </div>
         </Modal>
       </div>
     </Layout>

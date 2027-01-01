@@ -8,7 +8,6 @@ import DodajButton from '../components/layout/DodajButton'
 import Modal from '../components/layout/Modal'
 import Layout from '../components/layout/Layout'
 import { useSelector } from 'react-redux'
-const { motion } = require('framer-motion')
 
 const Mama = () => {
   const [mamaState, setmamaState] = useState(null)
@@ -96,12 +95,7 @@ const Mama = () => {
             ) : (
               <div className='p-4 w-full overflow-y-visible overflow-x-auto bg-white shadow-lg h-[25rem] mt-4 rounded-lg'>
                 {mamaState?.map((mama) => (
-                  <motion.div
-                    key={mama._id}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                  >
+                  <div key={mama._id}>
                     <AktivnostiLista
                       key={mama._id}
                       id={mama._id}
@@ -110,7 +104,7 @@ const Mama = () => {
                       editedItem={editedItem}
                       setEditedItem={setEditedItem}
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}
@@ -118,17 +112,14 @@ const Mama = () => {
         </div>
         <DodajButton />
         <Modal>
-          <motion.div
-            initial={{ y: '-100%' }}
-            animate={{ x: 0, y: 0 }}
-            className='flex items-center justify-center'
+          <div className='flex items-center justify-center'
           >
             <AktivnostiForma
               editedItem={editedItem}
               setEditedItem={setEditedItem}
               referenca='mama'
             />
-          </motion.div>
+          </div>
         </Modal>
       </div>
     </Layout>

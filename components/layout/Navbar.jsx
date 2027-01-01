@@ -44,7 +44,7 @@ const Navbar = () => {
       <div className='flex-none'>
         <div className='avatar'>
           <div className='w-10 h-10 m-1 rounded-full'>
-            <Link href='/' passHref>
+            <Link legacyBehavior href='/' passHref>
               <a>
                 <Image
                   width={50}

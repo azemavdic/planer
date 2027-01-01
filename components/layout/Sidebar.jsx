@@ -23,7 +23,7 @@ const Sidebar = () => {
 
     return (
         <div className='h-screen '>
-            <Link href='/' passHref>
+            <Link legacyBehavior href='/' passHref>
                 <h1 className='p-6 text-3xl font-bold cursor-pointer'>
                     Planer
                 </h1>

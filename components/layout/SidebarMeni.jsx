@@ -35,7 +35,7 @@ const SidebarMeni = ({ meni }) => {
 
   return (
     <li className='p-2 m-1 text-xl font-semibold'>
-      <Link href={path} passHref>
+      <Link legacyBehavior href={path} passHref>
         <div className={className}>
           <Ikona />
           <p className='cursor-pointer indicator'>

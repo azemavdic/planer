@@ -8,7 +8,6 @@ import DodajButton from '../components/layout/DodajButton'
 import Modal from '../components/layout/Modal'
 import Layout from '../components/layout/Layout'
 import { useSelector } from 'react-redux'
-const { motion } = require('framer-motion')
 
 const Kuca = () => {
   const [kucaState, setKucaState] = useState(null)
@@ -100,12 +99,7 @@ const Kuca = () => {
             ) : (
               <div className='p-4 w-full overflow-y-visible overflow-x-auto bg-white shadow-lg h-[25rem] mt-4 rounded-lg'>
                 {kucaState?.map((kuca) => (
-                  <motion.div
-                    key={kuca._id}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                  >
+                  <div key={kuca._id}>
                     <AktivnostiLista
                       key={kuca._id}
                       id={kuca._id}
@@ -114,7 +108,7 @@ const Kuca = () => {
                       editedItem={editedItem}
                       setEditedItem={setEditedItem}
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             )}
@@ -122,17 +116,14 @@ const Kuca = () => {
         </div>
         <DodajButton />
         <Modal>
-          <motion.div
-            initial={{ y: '-100%' }}
-            animate={{ x: 0, y: 0 }}
-            className='flex items-center justify-center'
+          <div className='flex items-center justify-center'
           >
             <AktivnostiForma
               editedItem={editedItem}
               setEditedItem={setEditedItem}
               referenca='kuca'
             />
-          </motion.div>
+          </div>
         </Modal>
       </div>
     </Layout>

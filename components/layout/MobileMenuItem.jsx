@@ -32,7 +32,7 @@ const MobileMenuItem = ({ Ikona, path }) => {
 
   return (
     <div className={className}>
-      <Link href={path} passHref>
+      <Link legacyBehavior href={path} passHref>
         <a className='indicator'>
           <Ikona size={35} />
           {path === '/posao' && (
