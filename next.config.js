@@ -7,11 +7,6 @@ const zaglavlja = [
 
 module.exports = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'scontent.ftzl2-1.fna.fbcdn.net' },
-    ],
-  },
   async headers() {
     return [{ source: '/(.*)', headers: zaglavlja }]
   },

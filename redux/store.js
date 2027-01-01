@@ -1,15 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
-import pretragaReducer from './pretragaSlice'
-import { emptySplitApi } from './api/emptySplitApi'
-import modalSlice from './modalSlice'
-import editingItemSlice from './editingItemSlice'
+import { api } from './api'
 
 export const store = configureStore({
-  reducer: {
-    modal: modalSlice,
-    edit: editingItemSlice,
-    pretraga: pretragaReducer,
-    [emptySplitApi.reducerPath]: emptySplitApi.reducer,
-  },
-  middleware: (gDM) => gDM().concat(emptySplitApi.middleware),
+  reducer: { [api.reducerPath]: api.reducer },
+  middleware: (gDM) => gDM().concat(api.middleware),
 })

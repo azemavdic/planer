@@ -1,71 +1,37 @@
-import { Provider } from 'react-redux';
-import { store } from '../redux/store';
-import { SessionProvider, useSession } from 'next-auth/react';
-import { useRouter } from 'next/router';
-import Loading from '../components/layout/Loading';
-import '../styles/globals.css';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-
-function MyApp({ Component, pageProps: { session, ...pageProps } }) {
-    return (
-        <Provider store={store}>
-            <SessionProvider session={session}>
-                {Component.auth ? (
-                    <Auth>
-                        <Component {...pageProps} />
-                        <ToastContainer
-                            position='top-right'
-                            autoClose={8000}
-                            hideProgressBar={false}
-                            newestOnTop={false}
-                            draggable={false}
-                            pauseOnVisibilityChange
-                            closeOnClick
-                            pauseOnHover
-                        />
-                    </Auth>
-                ) : (
-                    <>
-                        <Component {...pageProps} />
-                        <ToastContainer
-                            position='top-right'
-                            autoClose={8000}
-                            hideProgressBar={false}
-                            newestOnTop={false}
-                            draggable={false}
-                            pauseOnVisibilityChange
-                            closeOnClick
-                            pauseOnHover
-                        />
-                    </>
-                )}
-            </SessionProvider>
-        </Provider>
-    );
-}
+import Head from 'next/head'
+import { Provider } from 'react-redux'
+import { SessionProvider, useSession } from 'next-auth/react'
+import { useRouter } from 'next/router'
+import { ToastContainer } from 'react-toastify'
+import { store } from '../redux/store'
+import { Ucitavanje } from '../components/Stanje'
+import 'react-toastify/dist/ReactToastify.css'
+import '../styles/globals.css'
 
 function Auth({ children }) {
-    const router = useRouter();
-    const { data: session, status } = useSession({
-        required: true,
-        onUnauthenticated() {
-            router.push('/auth/prijava');
-        },
-    });
-    const isUser = !!session?.user;
-
-    if (isUser) {
-        return children;
-    }
-
-    // Session is being fetched, or no user.
-    // If no user, useEffect() will redirect.
-    return (
-        <div className='flex items-center justify-center h-screen'>
-            <Loading />
-        </div>
-    );
+  const router = useRouter()
+  const { data: session } = useSession({
+    required: true,
+    onUnauthenticated() {
+      router.push('/auth/prijava')
+    },
+  })
+  return session?.user ? children : <Ucitavanje />
 }
 
-export default MyApp;
+function MyApp({ Component, pageProps: { session, ...pageProps } }) {
+  const stranica = <Component {...pageProps} />
+  return (
+    <Provider store={store}>
+      <SessionProvider session={session}>
+        <Head>
+          <meta name='viewport' content='width=device-width, initial-scale=1' />
+        </Head>
+        {Component.auth ? <Auth>{stranica}</Auth> : stranica}
+        <ToastContainer position='top-center' autoClose={3000} />
+      </SessionProvider>
+    </Provider>
+  )
+}
+
+export default MyApp
