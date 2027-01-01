@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import Layout from '../components/Layout'
+import PaymentBadge from '../components/PaymentBadge'
 import { ACTIVITIES, BILLS } from '../data/categories'
 import { useListQuery } from '../redux/api'
 import { formatMoney, monthName, sumAmounts, previousPeriod } from '../lib/bills'
@@ -48,9 +49,7 @@ const CurrentBill = ({ type, label, Icon }) => {
         {bills.length > 0 ? (
           <>
             <span className='tabular-nums'>{formatMoney(sumAmounts(bills))}</span>
-            <span className={`badge ${paid ? 'badge-success' : 'badge-warning'}`}>
-              {paid ? 'plaćeno' : 'neplaćeno'}
-            </span>
+            <PaymentBadge paid={paid} />
           </>
         ) : (
           <span className='text-sm text-base-content/60'>{data ? 'nije uneseno' : '…'}</span>
